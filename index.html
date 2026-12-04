@@ -1,0 +1,1320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pressly — Complete App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#B51D04',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D9381E',
+        'light-on-primary-container': '#FFFCFF',
+        'light-secondary': '#386380',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B2DCFE',
+        'light-on-secondary-container': '#37627F',
+        'light-tertiary': '#005FA2',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0078CB',
+        'light-on-tertiary-container': '#FEFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#271815',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#F1D4CE',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FFE2DC',
+        'light-surface-container-highest': '#FADCD6',
+        'light-on-surface': '#271815',
+        'light-surface-variant': '#FFDAD3',
+        'light-on-surface-variant': '#5B403B',
+        'light-outline': '#907069',
+        'light-outline-variant': '#E4BEB6',
+        'light-inverse-surface': '#3E2C29',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A6',
+        'dark-primary': '#FFB4A6',
+        'dark-on-primary': '#660900',
+        'dark-primary-container': '#D9381E',
+        'dark-on-primary-container': '#FFFCFF',
+        'dark-secondary': '#A1CCED',
+        'dark-on-secondary': '#00344E',
+        'dark-secondary-container': '#1D4B67',
+        'dark-on-secondary-container': '#90BADB',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0078CB',
+        'dark-on-tertiary-container': '#FEFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1E100D',
+        'dark-on-background': '#FADCD6',
+        'dark-surface': '#1E100D',
+        'dark-surface-dim': '#1E100D',
+        'dark-surface-bright': '#483531',
+        'dark-surface-container-lowest': '#180B08',
+        'dark-surface-container-low': '#271815',
+        'dark-surface-container': '#2C1C18',
+        'dark-surface-container-high': '#372622',
+        'dark-surface-container-highest': '#43302D',
+        'dark-on-surface': '#FADCD6',
+        'dark-surface-variant': '#5B403B',
+        'dark-on-surface-variant': '#E4BEB6',
+        'dark-outline': '#AB8982',
+        'dark-outline-variant': '#5B403B',
+        'dark-inverse-surface': '#FADCD6',
+        'dark-inverse-on-surface': '#3E2C29',
+        'dark-inverse-primary': '#B82007',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '300ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-tilt': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .stage-3d {
+      perspective: 1100px;
+    }
+
+    .stack-3d {
+      transform-style: preserve-3d;
+      transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform;
+    }
+
+    .sheet-back {
+      transform: translate3d(-26px, 14px, -48px) rotateZ(-7deg) rotateY(-8deg);
+      transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sheet-mid {
+      transform: translate3d(28px, 10px, -24px) rotateZ(6deg) rotateY(8deg);
+      transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .sheet-front {
+      transform: translate3d(0, 0, 18px) rotateX(2deg);
+      transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .dropzone-stage:hover .sheet-back {
+      transform: translate3d(-38px, 18px, -40px) rotateZ(-11deg) rotateY(-12deg);
+    }
+
+    .dropzone-stage:hover .sheet-mid {
+      transform: translate3d(40px, 14px, -16px) rotateZ(10deg) rotateY(12deg);
+    }
+
+    .dropzone-stage:hover .sheet-front {
+      transform: translate3d(0, -6px, 32px) rotateX(4deg);
+    }
+
+    .stack-3d.is-morphing .sheet-front {
+      transform: translate3d(0, -10px, 36px) rotateY(180deg);
+    }
+
+    .preview-stage-3d {
+      perspective: 900px;
+    }
+
+    .preview-card-3d {
+      transform-style: preserve-3d;
+      transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform;
+    }
+
+    .preview-stage-3d:hover .preview-card-3d {
+      transform: rotateY(-6deg) rotateX(4deg) translateZ(8px);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    .float-idle {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stack-3d,
+      .sheet-back,
+      .sheet-mid,
+      .sheet-front,
+      .preview-card-3d,
+      .float-idle {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2262287807308485"
+     crossorigin="anonymous"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Unified Studio Header with View Switcher -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <button type="button" id="brand-home-btn" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">Pressly</span>
+        </button>
+
+        <!-- Primary App View Tabs -->
+        <nav aria-label="Workspace views">
+          <div role="tablist" aria-label="Pressly sections" class="inline-flex p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant gap-1">
+            <button role="tab" type="button" id="nav-tab-converter" aria-selected="true" aria-controls="view-converter" data-view="converter" class="app-nav-tab px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Converter</span>
+            </button>
+            <button role="tab" type="button" id="nav-tab-settings" aria-selected="false" aria-controls="view-settings" data-view="settings" class="app-nav-tab px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Settings</span>
+            </button>
+            <button role="tab" type="button" id="nav-tab-downloads" aria-selected="false" aria-controls="view-downloads" data-view="downloads" class="app-nav-tab px-3.5 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md transition-colors duration-state-change tabular-nums">
+              <span id="nav-downloads-label" data-design-text-token="label-md">Downloads (1)</span>
+            </button>
+          </div>
+        </nav>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="header-sample-btn" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md">Load sample</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: CONVERTER WORKSPACE -->
+    <main id="view-converter" role="tabpanel" aria-labelledby="nav-tab-converter" class="app-view flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg" aria-label="Document converter">
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Every format, cleanly converted.</h1>
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">Drop a PDF, image, Word doc, or spreadsheet below. Switch direction anytime with one click.</p>
+          </div>
+
+          <!-- Direction Tabs + Swap -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Conversion direction" class="inline-flex p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant gap-1">
+                <button role="tab" type="button" aria-selected="true" data-direction="pdf-to-any" class="direction-tab px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-body text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">PDF to Any</span>
+                </button>
+                <button role="tab" type="button" aria-selected="false" data-direction="any-to-pdf" class="direction-tab px-4 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Any to PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <span id="direction-badge" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant tabular-nums">PDF → DOCX</span>
+              <!-- COMPONENT: button-icon -->
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="swap-direction-btn" aria-label="Swap conversion direction" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-secondary border border-light-outline-variant hover:bg-light-secondary-container hover:text-light-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Format Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Target file format">
+            <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" data-format="DOCX" data-format-label="Word (.docx)" data-format-icon="description" class="format-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary border border-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Word (.docx)</span>
+            </button>
+
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" data-format="XLSX" data-format-label="Excel (.xlsx)" data-format-icon="table_chart" class="format-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">table_chart</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Excel (.xlsx)</span>
+            </button>
+
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" data-format="PNG" data-format-label="PNG Image" data-format-icon="image" class="format-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">image</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">PNG Image</span>
+            </button>
+
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" data-format="JPG" data-format-label="JPG Image" data-format-icon="photo_library" class="format-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">JPG Image</span>
+            </button>
+
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" data-format="PPTX" data-format-label="Slides (.pptx)" data-format-icon="slideshow" class="format-chip inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">slideshow</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Slides (.pptx)</span>
+            </button>
+          </div>
+
+          <p id="privacy-note" class="rounded-md bg-success-container text-on-success-container border border-success p-gutter-md font-body text-body-md flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span><strong>Files are processed locally on your device and are never uploaded to any server.</strong></p>
+
+          <!-- 3D Dropzone Stage -->
+          <div id="dropzone-stage" class="dropzone-stage stage-3d relative rounded-md bg-light-surface-container-lowest border-2 border-dashed border-light-outline-variant hover:border-light-primary p-gutter-lg md:p-gutter-xl shadow-sm transition-colors duration-state-change flex flex-col items-center text-center gap-gutter-lg overflow-hidden">
+            <div class="float-idle pt-gutter-sm pb-gutter-xs">
+              <div id="stack-3d" class="stack-3d relative w-52 h-40 mx-auto select-none">
+                <div class="sheet-back absolute inset-0 rounded-md bg-light-secondary border border-light-outline-variant shadow-md p-gutter-md flex flex-col justify-between text-left" aria-hidden="true">
+                  <div class="flex items-center justify-start">
+                    <span class="material-symbols-outlined text-title-md text-light-on-secondary">table_chart</span>
+                  </div>
+                  <div class="space-y-1.5 opacity-75">
+                    <div class="h-1.5 w-3/4 rounded-full bg-light-on-secondary"></div>
+                    <div class="h-1.5 w-1/2 rounded-full bg-light-on-secondary"></div>
+                  </div>
+                </div>
+
+                <div class="sheet-mid absolute inset-0 rounded-md bg-light-surface-container border border-light-outline-variant shadow-md p-gutter-md flex flex-col justify-between text-left" aria-hidden="true">
+                  <div class="flex items-center justify-end">
+                    <span class="material-symbols-outlined text-title-md text-light-primary">image</span>
+                  </div>
+                  <div class="h-14 rounded bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md text-light-outline">landscape</span>
+                  </div>
+                </div>
+
+                <div class="sheet-front absolute inset-0 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-lg p-gutter-md flex flex-col justify-between text-left">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="card-front-from" data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-body text-label-md">PDF</span>
+                    <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">arrow_forward</span>
+                    <span id="card-front-to" data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-body text-label-md">DOCX</span>
+                  </div>
+                  <div class="flex flex-col gap-1.5 my-auto">
+                    <div class="flex items-center gap-2">
+                      <span id="card-front-icon" class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">description</span>
+                      <span id="card-front-title" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Ready to shift</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full bg-light-surface-container-high overflow-hidden">
+                      <div class="h-full w-2/3 rounded-full bg-light-primary"></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between text-light-on-surface-variant">
+                    <span id="card-front-dpi" data-design-text-token="label-md" class="font-body text-label-md">300 DPI</span>
+                    <span data-design-text-token="label-md" class="font-body text-label-md tabular-nums">On device</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-gutter-sm max-w-md">
+              <h2 id="dropzone-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Drop your PDF here</h2>
+              <p id="dropzone-subcopy" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Convert to Word (.docx) while preserving fonts, tables, and layout. Up to 50 MB per file.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+              <input type="file" id="file-input" class="sr-only" multiple aria-label="Choose files to convert">
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="choose-files-btn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-lg">Choose files</span>
+              </button>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant w-full flex flex-wrap items-center justify-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Quick test:</span>
+              <button type="button" data-sample="Portfolio_Draft.pdf" data-size="2.4 MB" data-from="PDF" data-to="DOCX" class="sample-trigger px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-body text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Portfolio_Draft.pdf</span>
+              </button>
+              <button type="button" data-sample="Budget_Sheet.xlsx" data-size="418 KB" data-from="XLSX" data-to="PDF" class="sample-trigger px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-body text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Budget_Sheet.xlsx</span>
+              </button>
+              <button type="button" data-sample="Cover_Photo.webp" data-size="1.8 MB" data-from="WEBP" data-to="PDF" class="sample-trigger px-2.5 py-1 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-light-primary font-body text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Cover_Photo.webp</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Conversion Queue -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md" aria-label="Conversion queue">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Conversion queue</h2>
+                <p id="queue-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">2 files • 1 ready, 1 done</p>
+              </div>
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="convert-all-btn" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Convert all</span>
+              </button>
+            </header>
+
+            <div id="queue-list" class="flex flex-col gap-gutter-sm">
+              <div class="queue-item rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm" data-status="ready">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-primary shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface truncate">Portfolio_Draft.pdf</span>
+                    <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant tabular-nums">PDF → DOCX • 2.4 MB</span>
+                  </div>
+                </div>
+                <button type="button" class="convert-single-btn shrink-0 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:border-light-primary font-body text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Convert</span>
+                </button>
+              </div>
+
+              <div class="queue-item rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm" data-status="done">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-on-success-container shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                  </span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface truncate">Budget_Sheet.xlsx</span>
+                    <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant tabular-nums">XLSX → PDF • 418 KB</span>
+                  </div>
+                </div>
+                <button type="button" class="download-single-btn shrink-0 px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-body text-label-md transition-opacity duration-state-change">
+                  <span data-design-text-token="label-md">Download</span>
+                </button>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <button type="button" id="open-settings-link" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary font-body text-label-md">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">tune</span>
+                <span id="queue-clarity-label" data-design-text-token="label-md">High clarity (300 DPI)</span>
+              </button>
+              <button type="button" id="clear-done-btn" class="text-light-primary hover:underline font-body text-label-md">
+                <span data-design-text-token="label-md">Clear done</span>
+              </button>
+            </footer>
+          </article>
+
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">sync_alt</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Bidirectional formats</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">PDF to Word, Excel, images, slides. Word, Excel, images to PDF</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: CONVERSION SETTINGS & OPTIONS -->
+    <main id="view-settings" role="tabpanel" aria-labelledby="nav-tab-settings" hidden class="app-view flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+        <section class="lg:col-span-8 flex flex-col gap-gutter-lg" aria-label="Conversion settings">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Conversion settings &amp; options</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Fine-tune image clarity, page ranges, and document fidelity for your next conversion.</p>
+          </div>
+
+          <!-- Output Resolution -->
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Output resolution &amp; compression</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Applies to PNG, JPG, and image-heavy PDF exports.</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">high_quality</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Output resolution">
+              <button type="button" role="radio" aria-checked="true" data-dpi="300 DPI" data-label="High clarity (300 DPI)" data-est="2.4 MB" data-note="Crisp print &amp; vector text" class="dpi-option text-left rounded bg-light-surface-container-low border-2 border-light-primary p-gutter-md flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">High (300 DPI)</span>
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">radio_button_checked</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Best for print &amp; archiving</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-dpi="150 DPI" data-label="Balanced (150 DPI)" data-est="1.1 MB" data-note="Balanced screen &amp; email" class="dpi-option text-left rounded bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary p-gutter-md flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Balanced (150 DPI)</span>
+                  <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Smaller file, sharp on screen</span>
+              </button>
+
+              <button type="button" role="radio" aria-checked="false" data-dpi="72 DPI" data-label="Compact (72 DPI)" data-est="420 KB" data-note="Fast web &amp; chat sharing" class="dpi-option text-left rounded bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary p-gutter-md flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Compact (72 DPI)</span>
+                  <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lightest size for quick upload</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Page Range & Splitting -->
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Page range &amp; splitting</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Convert an entire document or extract specific pages.</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">auto_stories</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Pages to include</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-range="All pages" class="range-chip px-3.5 py-1.5 rounded bg-light-secondary text-light-on-secondary border border-light-secondary font-body text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">All pages</span>
+                  </button>
+                  <button type="button" data-range="Custom" class="range-chip px-3.5 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:border-light-primary font-body text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Custom range</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="page-range-input" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Custom page numbers</label>
+                <input id="page-range-input" type="text" value="1–4, 7" placeholder="e.g. 1-4, 7" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary tabular-nums">
+              </div>
+            </div>
+          </article>
+
+          <!-- Word, Excel & OCR Fidelity -->
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Word, Excel &amp; OCR fidelity</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Control how tables, columns, and scanned text are reconstructed.</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">table_chart</span>
+            </header>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant">
+              <div class="py-gutter-sm first:pt-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Preserve layout &amp; embedded fonts</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Keeps exact margins and typography when converting PDF to Word.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Preserve layout and embedded fonts" class="setting-toggle shrink-0 w-12 h-7 rounded-full bg-light-primary p-1 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-sm"></span>
+                </button>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Auto-detect spreadsheet tables</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Places multi-page PDF tables into a single clean Excel worksheet.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Auto-detect spreadsheet tables" class="setting-toggle shrink-0 w-12 h-7 rounded-full bg-light-primary p-1 flex items-center justify-end transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-sm"></span>
+                </button>
+              </div>
+
+              <div class="py-gutter-sm last:pb-0 flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">OCR for scanned documents</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Makes photographed receipts or scanned PDFs selectable and editable.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="false" aria-label="OCR for scanned documents" class="setting-toggle shrink-0 w-12 h-7 rounded-full bg-light-surface-container-high border border-light-outline-variant p-1 flex items-center justify-start transition-colors duration-state-change">
+                  <span class="w-5 h-5 rounded-full bg-light-outline shadow-sm"></span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <button type="button" id="reset-defaults-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reset to defaults</span>
+            </button>
+            <button type="button" id="apply-settings-btn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Apply &amp; return</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sticky 3D Live Output Preview -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md lg:sticky lg:top-24" aria-label="Output preview">
+          <div class="preview-stage-3d rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Live output preview</span>
+              <span id="preview-status-pill" data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">Saved</span>
+            </div>
+
+            <div class="preview-card-3d rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-body text-label-md">PDF</span>
+                <span class="material-symbols-outlined text-title-md text-light-outline" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-body text-label-md">DOCX</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Your next file</span>
+                <span id="preview-note" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Crisp print &amp; vector text</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Clarity</span>
+                  <span id="preview-dpi" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">300 DPI</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Output size</span>
+                  <span id="preview-size" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">Varies</span>
+                </div>
+              </div>
+              <div class="pt-gutter-xs flex items-center justify-between gap-2 text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-body text-label-md">Range</span>
+                <span id="preview-range" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface tabular-nums">All pages</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 3: CONVERSION COMPLETE & DOWNLOAD -->
+    <main id="view-downloads" role="tabpanel" aria-labelledby="nav-tab-downloads" hidden class="app-view flex-1 max-w-4xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+      <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-gutter-lg" aria-label="Conversion summary">
+        <div class="flex flex-col gap-gutter-md text-center md:text-left items-center md:items-start">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md">Ready to download</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="downloads-headline" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">1 file converted</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Kept in this tab until you clear the session or close it</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-gutter-sm pt-gutter-xs">
+            <button type="button" id="download-all-btn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder_zip</span>
+              <span id="download-all-label" data-design-text-token="label-lg">Download all (ZIP)</span>
+            </button>
+            <button type="button" id="back-to-converter-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Convert more</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="shrink-0 py-gutter-sm px-gutter-md">
+          <div class="w-40 h-32 rounded-md bg-light-surface-container-low border border-light-outline-variant shadow-md p-gutter-md flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="px-2 py-0.5 rounded bg-success-container text-on-success-container font-body text-label-md">DONE</span>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified</span>
+            </div>
+            <span id="downloads-card-count" data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface tabular-nums">1 ready</span>
+          </div>
+        </div>
+      </section>
+
+      <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Converted files</h2>
+          <button type="button" id="wipe-session-btn" class="inline-flex items-center gap-1.5 text-light-primary hover:underline font-body text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+            <span data-design-text-token="label-md">Clear session</span>
+          </button>
+        </header>
+
+        <div id="converted-list" class="flex flex-col gap-gutter-sm">
+          <div class="converted-row rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">picture_as_pdf</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface truncate">Budget_Sheet.pdf</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant tabular-nums">XLSX → PDF • 418 KB</span>
+              </div>
+            </div>
+            <button type="button" class="dl-file-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary hover:opacity-90 font-body text-label-md transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md">Download</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const MAX_BYTES = 50 * 1024 * 1024;
+  const MAX_PIXELS = 16e6;
+
+  /* ---------- libraries: fetched on first use; user files are never uploaded ---------- */
+  const CDN = 'https://cdn.jsdelivr.net/npm/';
+  const PDFJS = CDN + 'pdfjs-dist@6.2.108/legacy/build/';
+  const LIBS = {
+    PDFLib: CDN + 'pdf-lib@1.17.1/dist/pdf-lib.min.js',
+    JSZip: CDN + 'jszip@3.10.1/dist/jszip.min.js',
+    docx: CDN + 'docx@9.8.1/dist/index.iife.js',
+    PptxGenJS: CDN + 'pptxgenjs@4.0.1/dist/pptxgen.bundle.js',
+    mammoth: CDN + 'mammoth@1.11.0/mammoth.browser.min.js',
+    html2canvas: CDN + 'html2canvas@1.4.1/dist/html2canvas.min.js',
+    XLSX: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
+  };
+  const loading = {};
+  function lib(name) {
+    if (!loading[name]) {
+      loading[name] = new Promise(function (resolve, reject) {
+        const s = document.createElement('script');
+        s.src = LIBS[name];
+        s.onload = () => resolve(window[name]);
+        s.onerror = () => { delete loading[name]; s.remove(); reject(new Error('Could not load a converter. Check your connection and retry.')); };
+        document.head.appendChild(s);
+      });
+    }
+    return loading[name];
+  }
+  let pdfjsPromise;
+  function pdfjs() {
+    if (!pdfjsPromise) {
+      pdfjsPromise = import(PDFJS + 'pdf.min.mjs').then(async function (m) {
+        if (location.protocol === 'file:') {
+          // Browsers block the background worker for pages opened from disk, so run it on the page.
+          await import(PDFJS + 'pdf.worker.min.mjs');
+        } else {
+          // A cross-origin worker is blocked, so wrap it in a local module.
+          const url = URL.createObjectURL(new Blob(['import "' + PDFJS + 'pdf.worker.min.mjs";'], { type: 'text/javascript' }));
+          m.GlobalWorkerOptions.workerSrc = url;
+        }
+        return m;
+      }).catch(function () { pdfjsPromise = null; throw new Error('Could not load the PDF reader. Check your connection and retry.'); });
+    }
+    return pdfjsPromise;
+  }
+
+  /* ---------- small helpers ---------- */
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;   // textContent only: file names are untrusted
+    return n;
+  }
+  const icon = (name, cls) => { const i = el('span', 'material-symbols-outlined ' + (cls || 'text-title-md'), name); i.setAttribute('aria-hidden', 'true'); return i; };
+  const sizeText = (b) => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+  const extOf = (n) => (n.includes('.') ? n.split('.').pop().toLowerCase() : '');
+  const baseOf = (n) => n.replace(/\.[^.]+$/, '') || 'file';
+  const KINDS = { pdf: 'pdf', jpg: 'image', jpeg: 'image', png: 'image', webp: 'image', docx: 'word', xlsx: 'sheet', xls: 'sheet', csv: 'sheet' };
+  const toBlob = (canvas, type) => new Promise((res, rej) => canvas.toBlob((b) => b ? res(b) : rej(new Error('Image too large for this device. Try a lower DPI.')), type, 0.92));
+
+  /* ---------- settings ---------- */
+  const DEFAULTS = { dpi: 300, range: 'all', pages: '', merge: true };
+  let settings = Object.assign({}, DEFAULTS);
+  try { Object.assign(settings, JSON.parse(localStorage.getItem('pressly-settings') || '{}')); } catch (e) {}
+
+  function parsePages(text, count) {
+    const out = new Set();
+    for (const part of text.replace(/[–—]/g, '-').split(',').map((s) => s.trim()).filter(Boolean)) {
+      const m = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+      const a = m && Number(m[1]), b = m && Number(m[2] || m[1]);
+      if (!m || a < 1 || b < a || b > count) throw new Error('Page range "' + part + '" is not valid for a ' + count + '-page PDF.');
+      for (let p = a; p <= b; p++) out.add(p);
+    }
+    if (!out.size) throw new Error('Enter page numbers in Settings, for example 1-3, 5.');
+    return Array.from(out).sort((x, y) => x - y);
+  }
+
+  /* ---------- PDF input ---------- */
+  async function openPdf(file) {
+    const lj = await pdfjs();
+    const task = lj.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
+    try { return { doc: await task.promise, task: task }; }
+    catch (e) {
+      throw new Error(e && e.name === 'PasswordException' ? 'This PDF is password protected.' : 'This PDF could not be read. It may be damaged.');
+    }
+  }
+  async function renderPage(page, dpi) {
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(dpi / 72, Math.sqrt(MAX_PIXELS / (base.width * base.height)));
+    const vp = page.getViewport({ scale: scale });
+    const canvas = el('canvas');
+    canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
+    await page.render({ canvas: canvas, canvasContext: canvas.getContext('2d'), viewport: vp, background: '#ffffff' }).promise;
+    return { canvas: canvas, width: base.width, height: base.height };
+  }
+  // Group a page's text into lines; each line is a list of cells split at wide gaps.
+  async function pageLines(page) {
+    const items = (await page.getTextContent()).items.filter((i) => i.str && i.str.trim());
+    const rows = [];
+    for (const it of items) {
+      const x = it.transform[4], y = it.transform[5], h = it.height || 10;
+      let row = rows.find((r) => Math.abs(r.y - y) < h * 0.5);
+      if (!row) rows.push(row = { y: y, parts: [] });
+      row.parts.push({ x: x, w: it.width, h: h, s: it.str });
+    }
+    return rows.sort((a, b) => b.y - a.y).map(function (r) {
+      const cells = []; let end = null;
+      r.parts.sort((a, b) => a.x - b.x).forEach(function (p) {
+        const gap = end === null ? null : p.x - end;
+        if (gap === null || gap > p.h * 1.2) cells.push(p.s.trim());
+        else cells[cells.length - 1] += (gap > p.h * 0.15 ? ' ' : '') + p.s.trim();
+        end = p.x + p.w;
+      });
+      return cells;
+    });
+  }
+
+  async function fromPdf(file, target, opts) {
+    const opened = await openPdf(file), doc = opened.doc, base = baseOf(file.name);
+    try {
+      const pages = opts.range === 'custom' ? parsePages(opts.pages, doc.numPages) : Array.from({ length: doc.numPages }, (_, i) => i + 1);
+
+      if (target === 'PNG' || target === 'JPG') {
+        const type = target === 'PNG' ? 'image/png' : 'image/jpeg', ext = target.toLowerCase();
+        const zip = pages.length > 1 ? new (await lib('JSZip'))() : null;
+        for (const n of pages) {
+          const r = await renderPage(await doc.getPage(n), opts.dpi);
+          const blob = await toBlob(r.canvas, type);
+          r.canvas.width = r.canvas.height = 0;
+          if (!zip) return { name: base + '.' + ext, blob: blob };
+          zip.file(base + '-page-' + n + '.' + ext, blob);
+        }
+        return { name: base + '-' + ext + '.zip', blob: await zip.generateAsync({ type: 'blob' }) };
+      }
+
+      if (target === 'PPTX') {
+        const Pptx = await lib('PptxGenJS'), deck = new Pptx();
+        let size;
+        for (const n of pages) {
+          const r = await renderPage(await doc.getPage(n), Math.min(opts.dpi, 150));
+          if (!size) { size = { w: r.width / 72, h: r.height / 72 }; deck.defineLayout({ name: 'PAGE', width: size.w, height: size.h }); deck.layout = 'PAGE'; }
+          const fit = Math.min(size.w / r.width, size.h / r.height), w = r.width * fit, h = r.height * fit;
+          deck.addSlide().addImage({ data: r.canvas.toDataURL('image/jpeg', 0.92), x: (size.w - w) / 2, y: (size.h - h) / 2, w: w, h: h });
+          r.canvas.width = r.canvas.height = 0;
+        }
+        return { name: base + '.pptx', blob: await deck.write({ outputType: 'blob' }) };
+      }
+
+      const content = [];
+      for (const n of pages) content.push({ n: n, lines: await pageLines(await doc.getPage(n)) });
+      if (!content.some((p) => p.lines.length)) throw new Error('No selectable text found (scanned PDF?). OCR is not available; try PNG or JPG.');
+
+      if (target === 'DOCX') {
+        const d = await lib('docx');
+        const paragraphs = [];
+        content.forEach(function (p, i) {
+          if (i) paragraphs.push(new d.Paragraph({ children: [new d.PageBreak()] }));
+          p.lines.forEach((cells) => paragraphs.push(new d.Paragraph({ children: [new d.TextRun(cells.join('    '))] })));
+        });
+        return { name: base + '.docx', blob: await d.Packer.toBlob(new d.Document({ sections: [{ children: paragraphs }] })) };
+      }
+
+      const X = await lib('XLSX'), book = X.utils.book_new();
+      if (opts.merge) X.utils.book_append_sheet(book, X.utils.aoa_to_sheet(content.flatMap((p) => p.lines)), 'Data');
+      else content.forEach((p) => X.utils.book_append_sheet(book, X.utils.aoa_to_sheet(p.lines), 'Page ' + p.n));
+      return { name: base + '.xlsx', blob: new Blob([X.write(book, { type: 'array', bookType: 'xlsx' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }) };
+    } finally {
+      await opened.task.destroy();
+    }
+  }
+
+  /* ---------- image → PDF ---------- */
+  async function imageToPdf(file, opts) {
+    const P = await lib('PDFLib');
+    let bmp;
+    try { bmp = await createImageBitmap(file); } catch (e) { throw new Error('This image could not be read.'); }
+    const scale = Math.min(1, Math.sqrt(MAX_PIXELS / (bmp.width * bmp.height)));
+    const canvas = el('canvas');
+    canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
+    const ctx = canvas.getContext('2d');
+    const png = extOf(file.name) === 'png';
+    if (!png) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const bytes = await (await toBlob(canvas, png ? 'image/png' : 'image/jpeg')).arrayBuffer();
+    const pdf = await P.PDFDocument.create();
+    const img = png ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+    const w = canvas.width * 72 / opts.dpi, h = canvas.height * 72 / opts.dpi;   // DPI sets print size
+    pdf.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h });
+    return { name: baseOf(file.name) + '.pdf', blob: new Blob([await pdf.save()], { type: 'application/pdf' }) };
+  }
+
+  /* ---------- Word / spreadsheet → PDF (drawn by the browser, so any script renders) ---------- */
+  function cleanHtml(html) {
+    const body = new DOMParser().parseFromString(html, 'text/html').body;
+    body.querySelectorAll('script,style,iframe,object,embed,link,meta,form,svg,video,audio').forEach((n) => n.remove());
+    body.querySelectorAll('*').forEach(function (n) {
+      Array.from(n.attributes).forEach(function (a) {
+        const safeImg = a.name === 'src' && a.value.startsWith('data:image/');
+        if (!safeImg && !['colspan', 'rowspan'].includes(a.name)) n.removeAttribute(a.name);
+      });
+    });
+    return Array.from(body.childNodes);
+  }
+  async function nodesToPdf(nodes, widthPx) {
+    const h2c = await lib('html2canvas'), P = await lib('PDFLib');
+    const frame = el('iframe');   // isolated so the app's CSS does not affect the output
+    frame.style.cssText = 'position:fixed;left:-10000px;top:0;border:0;width:' + widthPx + 'px;height:1000px';
+    document.body.appendChild(frame);
+    try {
+      const d = frame.contentDocument;
+      d.open(); d.write('<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:48px;font:14px/1.5 Arial,sans-serif;color:#000;background:#fff}img{max-width:100%}table{border-collapse:collapse;margin:0 0 16px}td,th{border:1px solid #999;padding:3px 8px;vertical-align:top}</style><body></body>'); d.close();
+      nodes.forEach((n) => d.body.appendChild(d.importNode(n, true)));
+      await Promise.all(Array.from(d.images).map((i) => i.decode().catch(() => {})));
+      const width = Math.max(widthPx, d.body.scrollWidth), height = d.body.scrollHeight;
+      frame.style.width = width + 'px';
+      const pageH = Math.floor(width * Math.SQRT2);
+      if (height / pageH > 100) throw new Error('This document is too long to convert on this device (over 100 pages).');
+      const breaks = Array.from(d.querySelectorAll('p,li,tr,h1,h2,h3,h4,img,table')).map((n) => Math.ceil(n.getBoundingClientRect().bottom)).sort((a, b) => a - b);
+      const pdf = await P.PDFDocument.create();
+      const ptW = width > widthPx * 1.2 ? 842 : 595;
+      for (let top = 0; top < height;) {
+        let end = Math.min(height, top + pageH);
+        if (end < height) { const fit = breaks.filter((b) => b > top + pageH / 2 && b <= end); if (fit.length) end = fit[fit.length - 1]; }
+        const canvas = await h2c(d.body, { y: top, height: end - top, width: width, windowWidth: width, scale: Math.min(2, Math.sqrt(MAX_PIXELS / (width * pageH))), backgroundColor: '#ffffff' });
+        const img = await pdf.embedJpg(await (await toBlob(canvas, 'image/jpeg')).arrayBuffer());
+        const h = (end - top) * ptW / width, full = Math.max(h, pageH * ptW / width);
+        pdf.addPage([ptW, full]).drawImage(img, { x: 0, y: full - h, width: ptW, height: h });
+        top = end;
+      }
+      return new Blob([await pdf.save()], { type: 'application/pdf' });
+    } finally { frame.remove(); }
+  }
+  async function wordToPdf(file) {
+    const m = await lib('mammoth');
+    const result = await m.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+    return { name: baseOf(file.name) + '.pdf', blob: await nodesToPdf(cleanHtml(result.value), 794) };
+  }
+  async function sheetToPdf(file) {
+    const X = await lib('XLSX');
+    const book = extOf(file.name) === 'csv' ? X.read(await file.text(), { type: 'string', raw: true }) : X.read(await file.arrayBuffer(), { type: 'array' });
+    const nodes = [];
+    book.SheetNames.forEach(function (name) {
+      const rows = X.utils.sheet_to_json(book.Sheets[name], { header: 1, raw: false, defval: '' });
+      if (!rows.length) return;
+      if (rows.length > 3000) throw new Error('Sheet "' + name + '" has over 3,000 rows; too large to convert here.');
+      const table = el('table');
+      rows.forEach((r) => { const tr = table.insertRow(); r.forEach((c) => { tr.insertCell().textContent = c; }); });
+      nodes.push(el('h3', '', name), table);
+    });
+    if (!nodes.length) throw new Error('This spreadsheet is empty.');
+    return { name: baseOf(file.name) + '.pdf', blob: await nodesToPdf(nodes, 794) };
+  }
+
+  function convert(item) {
+    if (item.kind === 'pdf') return fromPdf(item.file, item.to, item.opts);
+    if (item.kind === 'image') return imageToPdf(item.file, item.opts);
+    if (item.kind === 'word') return wordToPdf(item.file);
+    return sheetToPdf(item.file);
+  }
+
+  /* ---------- views ---------- */
+  function switchView(name) {
+    $$('.app-view').forEach((v) => { v.hidden = v.id !== 'view-' + name; });
+    $$('.app-nav-tab').forEach(function (t) {
+      const on = t.dataset.view === name;
+      t.setAttribute('aria-selected', String(on));
+      ['bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm'].forEach((c) => t.classList.toggle(c, on));
+      t.classList.toggle('text-light-on-surface-variant', !on);
+    });
+  }
+  $$('.app-nav-tab').forEach((t) => t.addEventListener('click', () => switchView(t.dataset.view)));
+  $('brand-home-btn').addEventListener('click', () => switchView('converter'));
+  $('open-settings-link').addEventListener('click', () => switchView('settings'));
+  $('apply-settings-btn').addEventListener('click', () => switchView('converter'));
+  $('back-to-converter-btn').addEventListener('click', () => switchView('converter'));
+
+  /* ---------- queue and results ---------- */
+  let queue = [], results = [], chain = Promise.resolve(), nextId = 1, notice = '';
+  let direction = 'pdf-to-any', format = 'DOCX', formatLabel = 'Word (.docx)', formatIcon = 'description';
+
+  function addFiles(files) {
+    const problems = [];
+    Array.from(files).forEach(function (file) {
+      const kind = KINDS[extOf(file.name)];
+      if (!kind) problems.push(file.name + ': unsupported type');
+      else if (file.size > MAX_BYTES) problems.push(file.name + ': over 50 MB');
+      else if (!file.size) problems.push(file.name + ': empty file');
+      else queue.unshift({ id: nextId++, file: file, kind: kind, from: extOf(file.name).toUpperCase(), to: kind === 'pdf' ? format : 'PDF', status: 'ready' });
+    });
+    notice = problems.join(' • ');
+    if (queue.some((i) => i.kind === 'pdf' && i.status === 'ready')) setDirection('pdf-to-any');   // keep the format choice visible
+    renderQueue();
+  }
+
+  function run(items) {
+    // Mark as queued immediately so a second tap cannot convert the same file twice.
+    const todo = items.filter((i) => i.status === 'ready' || i.status === 'error');
+    todo.forEach((i) => { i.status = 'busy'; i.error = ''; i.opts = Object.assign({}, settings); });
+    renderQueue();
+    todo.forEach(function (item) {
+      chain = chain.then(async function () {
+        if (!queue.includes(item)) return;
+        $('card-front-title').textContent = 'Converting...';
+        try {
+          const out = await convert(item);
+          if (!queue.includes(item)) return;   // session cleared while converting
+          item.status = 'done';
+          results.unshift({ item: item.id, name: out.name, blob: out.blob, meta: item.from + ' → ' + item.to + ' • ' + sizeText(out.blob.size) });
+        } catch (e) {
+          console.error(e);
+          item.status = 'error'; item.error = (e && e.message) || 'Conversion failed.';
+        }
+        $('card-front-title').textContent = 'Ready to shift';
+        renderQueue(); renderResults();
+      });
+    });
+    return chain;
+  }
+
+  function renderQueue() {
+    const list = $('queue-list');
+    list.textContent = '';
+    queue.forEach(function (item) {
+      const row = el('div', 'queue-item rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm');
+      row.dataset.status = item.status;
+      const text = el('div', 'flex flex-col min-w-0');
+      text.append(el('span', 'font-body text-title-md text-light-on-surface truncate', item.file.name),
+        el('span', 'font-body text-label-md text-light-on-surface-variant tabular-nums', item.from + ' → ' + item.to + ' • ' + sizeText(item.file.size)));
+      if (item.error) text.append(el('span', 'font-body text-label-md text-light-error', item.error));
+      const left = el('div', 'flex items-center gap-gutter-sm min-w-0');
+      left.append(icon(item.status === 'done' ? 'check_circle' : item.status === 'error' ? 'error' : 'description'), text);
+      const btn = el('button', 'shrink-0 px-3 py-1.5 rounded border border-light-outline-variant text-light-primary font-body text-label-md',
+        { ready: 'Convert', busy: 'Converting…', done: 'View', error: 'Retry' }[item.status]);
+      btn.type = 'button'; btn.disabled = item.status === 'busy';
+      btn.addEventListener('click', () => item.status === 'done' ? switchView('downloads') : run([item]));
+      row.append(left, btn);
+      list.appendChild(row);
+    });
+    if (!queue.length) list.appendChild(el('p', 'font-body text-body-md text-light-on-surface-variant text-center', 'No files yet.'));
+    if (notice) { const n = el('p', 'font-body text-body-md text-light-error', 'Not added: ' + notice); n.setAttribute('role', 'alert'); list.appendChild(n); }
+    const count = (s) => queue.filter((i) => i.status === s).length;
+    $('queue-summary').textContent = queue.length + (queue.length === 1 ? ' file • ' : ' files • ') + count('ready') + ' ready, ' + count('done') + ' done' + (count('error') ? ', ' + count('error') + ' failed' : '');
+  }
+
+  function save(blob, name) {
+    const a = el('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+
+  function renderResults() {
+    const list = $('converted-list'), n = results.length;
+    list.textContent = '';
+    results.forEach(function (r) {
+      const row = el('div', 'converted-row rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm');
+      const text = el('div', 'flex flex-col min-w-0');
+      text.append(el('span', 'font-body text-title-md text-light-on-surface truncate', r.name), el('span', 'font-body text-label-md text-light-on-surface-variant', r.meta));
+      const btn = el('button', 'dl-file-btn shrink-0 px-3.5 py-2 rounded bg-light-secondary text-light-on-secondary font-body text-label-md', 'Download');
+      btn.type = 'button';
+      btn.addEventListener('click', () => save(r.blob, r.name));
+      row.append(text, btn);
+      list.appendChild(row);
+    });
+    if (!n) list.appendChild(el('p', 'font-body text-body-md text-light-on-surface-variant text-center', 'No converted files in this session.'));
+    $('nav-downloads-label').textContent = 'Downloads (' + n + ')';
+    $('downloads-headline').textContent = n + (n === 1 ? ' file converted' : ' files converted');
+    $('downloads-card-count').textContent = n + ' ready';
+    $('download-all-btn').disabled = !n;
+  }
+
+  $('download-all-btn').addEventListener('click', async function () {
+    try {
+      const zip = new (await lib('JSZip'))(), used = new Set();
+      results.forEach(function (r) {
+        let name = r.name;
+        for (let i = 2; used.has(name.toLowerCase()); i++) name = baseOf(r.name) + ' (' + i + ').' + extOf(r.name);
+        used.add(name.toLowerCase());
+        zip.file(name, r.blob);
+      });
+      save(await zip.generateAsync({ type: 'blob' }), 'pressly-files.zip');
+    } catch (e) { alert(e.message); }
+  });
+  $('wipe-session-btn').addEventListener('click', function () { queue = []; results = []; notice = ''; renderQueue(); renderResults(); });
+  $('clear-done-btn').addEventListener('click', function () { queue = queue.filter((i) => i.status !== 'done' && i.status !== 'error'); notice = ''; renderQueue(); });
+  $('convert-all-btn').addEventListener('click', async function () {
+    const todo = queue.filter((i) => i.status === 'ready');
+    if (!todo.length) { if (results.length) switchView('downloads'); return; }
+    await run(todo);
+    if (todo.every((i) => i.status === 'done')) switchView('downloads');
+  });
+
+  /* ---------- converter controls ---------- */
+  const input = $('file-input'), drop = $('dropzone-stage'), stack = $('stack-3d');
+  input.accept = Object.keys(KINDS).map((e) => '.' + e).join(',');
+  $('choose-files-btn').addEventListener('click', () => input.click());
+  input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });
+  drop.addEventListener('mousemove', function (e) {
+    const r = drop.getBoundingClientRect();
+    stack.style.transform = 'rotateY(' + ((e.clientX - r.left) / r.width - 0.5) * 16 + 'deg) rotateX(' + -((e.clientY - r.top) / r.height - 0.5) * 12 + 'deg)';
+  });
+  drop.addEventListener('mouseleave', () => { stack.style.transform = ''; });
+  // Stop a file dropped outside the box from replacing the page and losing the session.
+  ['dragover', 'drop'].forEach((t) => window.addEventListener(t, (e) => e.preventDefault()));
+  drop.addEventListener('dragover', () => drop.classList.add('border-light-primary'));
+  drop.addEventListener('dragleave', () => drop.classList.remove('border-light-primary'));
+  drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('border-light-primary'); addFiles(e.dataTransfer.files); });
+
+  function updateConverterUI() {
+    const toAny = direction === 'pdf-to-any', from = toAny ? 'PDF' : format, to = toAny ? format : 'PDF';
+    $('direction-badge').textContent = from + ' → ' + to;
+    $('card-front-from').textContent = from; $('card-front-to').textContent = to; $('card-front-icon').textContent = formatIcon;
+    $('dropzone-heading').textContent = toAny ? 'Drop your PDF here' : 'Drop your file here';
+    $('dropzone-subcopy').textContent = (!toAny ? 'Images, Word (.docx) and spreadsheets (.xlsx, .xls, .csv) become PDF.' :
+      { DOCX: 'Extracts the text into Word. Original layout is not kept.', XLSX: 'Extracts text rows into Excel. Check the columns.', PNG: 'Each page becomes a PNG image.', JPG: 'Each page becomes a JPG image.', PPTX: 'Each page becomes a picture slide (text is not editable).' }[format]) + ' Up to 50 MB.';
+    $$('.direction-tab').forEach(function (t) {
+      const on = t.dataset.direction === direction;
+      t.setAttribute('aria-selected', String(on));
+      ['bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm'].forEach((c) => t.classList.toggle(c, on));
+      t.classList.toggle('text-light-on-surface-variant', !on);
+    });
+    // Format choice only applies to PDF input; PowerPoint input is not supported.
+    document.querySelector('[aria-label="Target file format"]').hidden = !toAny;
+  }
+  function setDirection(d) { direction = d; updateConverterUI(); }
+  $$('.direction-tab').forEach((t) => t.addEventListener('click', () => setDirection(t.dataset.direction)));
+  $('swap-direction-btn').addEventListener('click', () => setDirection(direction === 'pdf-to-any' ? 'any-to-pdf' : 'pdf-to-any'));
+  $$('.format-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      format = chip.dataset.format; formatLabel = chip.dataset.formatLabel; formatIcon = chip.dataset.formatIcon;
+      $$('.format-chip').forEach(function (c) {
+        const on = c === chip;
+        c.setAttribute('aria-pressed', String(on));
+        ['bg-light-secondary', 'text-light-on-secondary', 'border-light-secondary'].forEach((k) => c.classList.toggle(k, on));
+        ['bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant'].forEach((k) => c.classList.toggle(k, !on));
+      });
+      queue.forEach((i) => { if (i.kind === 'pdf' && i.status === 'ready') i.to = format; });
+      updateConverterUI(); renderQueue();
+    });
+  });
+
+  /* ---------- samples: real files generated on the spot ---------- */
+  async function sample(kind) {
+    try {
+      if (kind === 'pdf') {
+        const P = await lib('PDFLib'), pdf = await P.PDFDocument.create();
+        pdf.addPage().drawText('Pressly sample document', { x: 60, y: 760, size: 22 });
+        setDirection('pdf-to-any');
+        addFiles([new File([await pdf.save()], 'Sample.pdf')]);
+      } else if (kind === 'csv') {
+        setDirection('any-to-pdf');
+        addFiles([new File(['Item,Amount\nRent,1200\nFood,450\n'], 'Sample_Budget.csv')]);
+      } else {
+        const c = el('canvas'); c.width = 800; c.height = 500;
+        const x = c.getContext('2d'); x.fillStyle = '#386380'; x.fillRect(0, 0, 800, 500); x.fillStyle = '#fff'; x.font = '48px sans-serif'; x.fillText('Pressly sample', 220, 260);
+        setDirection('any-to-pdf');
+        addFiles([new File([await toBlob(c, 'image/png')], 'Sample_Image.png')]);
+      }
+    } catch (e) { notice = e.message; renderQueue(); }
+  }
+  const sampleKinds = ['pdf', 'csv', 'png'];
+  $$('.sample-trigger').forEach(function (b, i) {
+    b.textContent = ['Sample PDF', 'Sample CSV', 'Sample image'][i];
+    b.addEventListener('click', () => sample(sampleKinds[i]));
+  });
+  $('header-sample-btn').addEventListener('click', () => { switchView('converter'); sample(direction === 'pdf-to-any' ? 'pdf' : 'png'); });
+
+  /* ---------- settings UI ---------- */
+  const toggles = $$('.setting-toggle'), rangeInput = $('page-range-input');
+  function renderSettings() {
+    $$('.dpi-option').forEach(function (o) {
+      const on = parseInt(o.dataset.dpi, 10) === settings.dpi;
+      o.setAttribute('aria-checked', String(on));
+      ['bg-light-surface-container-low', 'border-2', 'border-light-primary'].forEach((c) => o.classList.toggle(c, on));
+      ['bg-light-surface-container-lowest', 'border', 'border-light-outline-variant'].forEach((c) => o.classList.toggle(c, !on));
+      o.querySelector('.material-symbols-outlined').textContent = on ? 'radio_button_checked' : 'radio_button_unchecked';
+      if (on) { $('preview-dpi').textContent = o.dataset.dpi; $('preview-note').textContent = o.dataset.note; $('card-front-dpi').textContent = o.dataset.dpi; $('queue-clarity-label').textContent = o.dataset.label; }
+    });
+    $$('.range-chip').forEach(function (c) {
+      const on = (c.dataset.range === 'Custom') === (settings.range === 'custom');
+      c.setAttribute('aria-pressed', String(on));
+      ['bg-light-secondary', 'text-light-on-secondary', 'border-light-secondary'].forEach((k) => c.classList.toggle(k, on));
+      ['bg-light-surface-container-lowest', 'text-light-on-surface', 'border-light-outline-variant'].forEach((k) => c.classList.toggle(k, !on));
+    });
+    rangeInput.value = settings.pages;
+    $('preview-range').textContent = settings.range === 'custom' ? 'Pages ' + (settings.pages || '(none)') : 'All pages';
+    const t = toggles[1], on = settings.merge;
+    t.setAttribute('aria-checked', String(on));
+    t.classList.toggle('bg-light-primary', on); t.classList.toggle('justify-end', on);
+    t.classList.toggle('bg-light-surface-container-high', !on); t.classList.toggle('justify-start', !on);
+    t.firstElementChild.classList.toggle('bg-light-on-primary', on); t.firstElementChild.classList.toggle('bg-light-outline', !on);
+  }
+  function change(patch) {
+    Object.assign(settings, patch);
+    let saved = true;
+    try { localStorage.setItem('pressly-settings', JSON.stringify(settings)); } catch (e) { saved = false; }
+    $('preview-status-pill').textContent = saved ? 'Saved' : 'This visit only';
+    renderSettings();
+  }
+  $$('.dpi-option').forEach((o) => o.addEventListener('click', () => change({ dpi: parseInt(o.dataset.dpi, 10) })));
+  $$('.range-chip').forEach((c) => c.addEventListener('click', () => change({ range: c.dataset.range === 'Custom' ? 'custom' : 'all' })));
+  rangeInput.addEventListener('input', () => change({ pages: rangeInput.value, range: 'custom' }));
+  toggles[1].addEventListener('click', () => change({ merge: !settings.merge }));
+  [toggles[0], toggles[2]].forEach(function (t) {   // not implemented: say so instead of pretending
+    t.disabled = true; t.setAttribute('aria-checked', 'false');
+    t.className = 'setting-toggle shrink-0 w-12 h-7 rounded-full bg-light-surface-container-high border border-light-outline-variant p-1 flex items-center justify-start opacity-50 cursor-not-allowed';
+    t.firstElementChild.className = 'w-5 h-5 rounded-full bg-light-outline';
+    t.previousElementSibling.lastElementChild.textContent = 'Not available yet.';
+  });
+  $('reset-defaults-btn').addEventListener('click', () => change(Object.assign({}, DEFAULTS)));
+
+  renderSettings(); updateConverterUI(); renderQueue(); renderResults();
+})();
+</script>
+
+
+  <script>
+    // ADS: fill in these five values from your AdSense account. Until then, placeholders are shown.
+    const ADS = { client: 'ca-pub-2262287807308485', slots: { top: '', queue: '', converter: '', downloads: '' } };   // client looks like 'ca-pub-1234567890123456'
+    (function () {
+      const live = ADS.client && location.protocol.startsWith('http');
+      const boxes = ['top', 'queue', 'converter', 'downloads'].map(function (name) {
+        const box = document.createElement('div');
+        box.className = 'ad-box';
+        box.style.cssText = 'width:100%;max-width:728px;margin:' + ({ top: '16px auto 8px', queue: '0 auto 24px' }[name] || '48px auto 24px') + ';padding:0 ' + (name === 'queue' ? '0' : '16px') + ';box-sizing:border-box;text-align:center';
+        const label = document.createElement('div');
+        label.textContent = 'Advertisement';
+        label.style.cssText = 'font-size:12px;opacity:.7;margin-bottom:4px';
+        box.appendChild(label);
+        if (live && ADS.slots[name]) {
+          const ins = document.createElement('ins');
+          ins.className = 'adsbygoogle';
+          ins.style.display = 'block';
+          Object.assign(ins.dataset, { adClient: ADS.client, adSlot: ADS.slots[name], adFormat: 'auto', fullWidthResponsive: 'true' });
+          box.appendChild(ins);
+        } else if (!ADS.client) {
+          const ph = document.createElement('div');
+          ph.textContent = 'Ad space (' + name + ')';
+          ph.style.cssText = 'border:1px dashed #999;padding:' + (name === 'top' ? '24px' : '36px') + ' 8px;font-size:14px';
+          box.appendChild(ph);
+        } else box.hidden = true;
+        const view = name === 'top' ? box : name === 'queue' ? document.getElementById('view-converter') : document.getElementById('view-' + name);
+        if (name === 'top') document.querySelector('header').after(box);   // below the menu, scrolls with the page
+        else if (name === 'queue') document.querySelector('[aria-label="Conversion queue"]').prepend(box);   // gap keeps it clear of Convert all
+        else view.appendChild(box);
+        return { view: view, box: box, done: false };
+      });
+      // An ad is requested only once its screen is visible; hidden screens have no width.
+      function fill() {
+        boxes.forEach(function (b) {
+          if (b.done || b.view.hidden || !b.box.querySelector('ins')) return;
+          b.done = true;
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        });
+      }
+      boxes.forEach((b) => new MutationObserver(fill).observe(b.view, { attributes: true, attributeFilter: ['hidden'] }));
+      fill();
+    })();
+  </script>
+  <footer style="text-align:center;padding:16px;font-size:14px"><button type="button" id="terms-open" style="text-decoration:underline">Terms and Conditions</button> &nbsp;·&nbsp; <button type="button" id="privacy-open" style="text-decoration:underline">Privacy Policy</button></footer>
+  <dialog id="terms-dialog" aria-labelledby="terms-title" style="max-width:720px;width:calc(100% - 32px);max-height:85vh;padding:24px;border-radius:12px;line-height:1.6">
+    <h2 id="terms-title" style="font-size:24px;font-weight:700">Terms and Conditions</h2>
+    <p>Last updated: 4 December 2026</p>
+    <h3 style="font-weight:700;margin-top:16px">1. Acceptance</h3><p>By using Pressly (the “Service”), operated by Pressly (“we”, “us”), you agree to these Terms. If you do not agree, do not use the Service.</p>
+    <h3 style="font-weight:700;margin-top:16px">2. Who may use it</h3><p>You must be able to form a binding contract where you live. If you are a minor, use the Service only with the involvement and consent of a parent or guardian.</p>
+    <h3 style="font-weight:700;margin-top:16px">3. The Service</h3><p>Pressly converts files in your web browser. Features and supported formats may change, and the Service may be suspended or discontinued at any time.</p>
+    <h3 style="font-weight:700;margin-top:16px">4. Your files</h3><p>Your files are processed on your device and are not uploaded to our servers. You keep all rights in them. We do not hold copies and cannot recover them. Keep your own backup of every original.</p>
+    <h3 style="font-weight:700;margin-top:16px">5. Your responsibilities</h3><p>Convert only files that you own or have permission to use. You are responsible for your files, the converted output and how you use them. Check every output before relying on it.</p>
+    <h3 style="font-weight:700;margin-top:16px">6. Prohibited use</h3><p>Do not use the Service to break the law or infringe others’ rights; to process unlawful content; to introduce malware; to disrupt or attack the Service; or to click or encourage clicks on advertisements artificially.</p>
+    <h3 style="font-weight:700;margin-top:16px">7. Conversion accuracy</h3><p>Results may differ from the original. Layout, fonts, tables, images or text may be changed or lost. Some outputs are pictures without selectable text. Do not rely on a converted file for legal, financial, medical or other important purposes without checking it.</p>
+    <h3 style="font-weight:700;margin-top:16px">8. Third-party services and advertising</h3><p>The Service loads software libraries, fonts and styling from third-party providers, and may display advertisements, including from Google AdSense. These providers may receive technical data such as your IP address and may use cookies or similar technologies under their own terms and privacy policies. We are not responsible for third-party content, products or websites.</p>
+    <h3 style="font-weight:700;margin-top:16px">9. Intellectual property</h3><p>The Pressly name, design and original content belong to us or our licensors. Open-source components remain subject to their own licences. These Terms give you no ownership of the Service.</p>
+    <h3 style="font-weight:700;margin-top:16px">10. No warranty</h3><p>The Service is provided “as is” and “as available”, without warranties of any kind, to the extent permitted by law. We do not promise that it will be uninterrupted, secure, error-free or suitable for your purpose.</p>
+    <h3 style="font-weight:700;margin-top:16px">11. Limitation of liability</h3><p>To the extent permitted by law, we are not liable for indirect, incidental or consequential loss, or for loss of data, profit or business arising from use of the Service. Nothing in these Terms limits liability or consumer rights that cannot be limited by law.</p>
+    <h3 style="font-weight:700;margin-top:16px">12. Indemnity</h3><p>To the extent permitted by law, you agree to cover reasonable losses and costs we incur because you broke these Terms or infringed someone else’s rights.</p>
+    <h3 style="font-weight:700;margin-top:16px">13. Ending access</h3><p>We may restrict access if you break these Terms. You may stop using the Service at any time.</p>
+    <h3 style="font-weight:700;margin-top:16px">14. Changes</h3><p>We may update these Terms. The updated date shows the latest version. Continued use after a change means you accept it.</p>
+    <h3 style="font-weight:700;margin-top:16px">15. Governing law</h3><p>These Terms are governed by the laws of India. Courts in Bhubaneswar have jurisdiction, subject to any mandatory rights you have where you live.</p>
+    <h3 style="font-weight:700;margin-top:16px">16. General</h3><p>If any part of these Terms is unenforceable, the rest remains in effect. Not enforcing a term does not waive it. These Terms are the entire agreement about use of the Service.</p>
+    <h3 style="font-weight:700;margin-top:16px">17. Contact</h3><p>Questions about these Terms: soul37679@gmail.com.</p>
+    <form method="dialog" style="margin-top:20px;text-align:right"><button style="text-decoration:underline;font-weight:700">Close</button></form>
+  </dialog>
+  <script>document.getElementById('terms-open').addEventListener('click', function () { const d = document.getElementById('terms-dialog'); d.showModal(); d.scrollTop = 0; });</script>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title" style="max-width:720px;width:calc(100% - 32px);max-height:85vh;padding:24px;border-radius:12px;line-height:1.6">
+    <h2 id="privacy-title" style="font-size:24px;font-weight:700">Privacy Policy</h2>
+    <p>Last updated: 4 December 2026</p>
+    <h3 style="font-weight:700;margin-top:16px">Who we are</h3><p style="overflow-wrap:anywhere">Pressly (“we”, “us”) runs this website. Contact: soul37679@gmail.com.</p>
+    <h3 style="font-weight:700;margin-top:16px">Your files</h3><p style="overflow-wrap:anywhere">Files are processed locally on your device and are never uploaded to any server. We do not receive, view or store them. Converted files stay in your browser tab until you clear the session or close it, apart from copies you download.</p>
+    <h3 style="font-weight:700;margin-top:16px">Stored on your device</h3><p style="overflow-wrap:anywhere">Your conversion settings may be saved in your browser’s local storage. You can remove them by clearing this site’s data.</p>
+    <h3 style="font-weight:700;margin-top:16px">Technical data and third parties</h3><p style="overflow-wrap:anywhere">Our hosting provider and the services that supply software libraries, fonts and styling (such as jsDelivr, SheetJS, Tailwind CSS and Google Fonts) may receive technical data such as your IP address, browser type and the time of your request, under their own privacy policies.</p>
+    <h3 style="font-weight:700;margin-top:16px">Advertising and cookies</h3><p style="overflow-wrap:anywhere">We may show ads through Google AdSense. When ads are active, third-party vendors, including Google, use cookies to serve ads based on your previous visits to this or other websites. Google’s advertising cookies let it and its partners serve ads based on your visits to this and other sites. You can opt out of personalised advertising at https://adssettings.google.com, or for some other vendors at https://www.aboutads.info. See how Google uses data at https://policies.google.com/technologies/partner-sites. Where the law requires consent, we will ask for it before using such cookies.</p>
+    <h3 style="font-weight:700;margin-top:16px">If you email us</h3><p style="overflow-wrap:anywhere">We receive your email address and anything you send, and use it only to respond and to handle your request. We keep it only as long as needed for that or as required by law.</p>
+    <h3 style="font-weight:700;margin-top:16px">Your rights</h3><p style="overflow-wrap:anywhere">Depending on where you live, you may ask to access, correct or delete personal data we hold about you, withdraw consent or complain to a data protection authority. Email us to make a request.</p>
+    <h3 style="font-weight:700;margin-top:16px">Children</h3><p style="overflow-wrap:anywhere">The Service is not directed at children, and we do not knowingly collect their personal data.</p>
+    <h3 style="font-weight:700;margin-top:16px">Changes</h3><p style="overflow-wrap:anywhere">We may update this policy. The updated date shows the latest version.</p>
+    <form method="dialog" style="margin-top:20px;text-align:right"><button style="text-decoration:underline;font-weight:700">Close</button></form>
+  </dialog>
+  <script>document.getElementById('privacy-open').addEventListener('click', function () { const d = document.getElementById('privacy-dialog'); d.showModal(); d.scrollTop = 0; });</script>
+</body></html>
